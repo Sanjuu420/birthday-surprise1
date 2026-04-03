@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+background:radial-gradient(circle at center,#0d0d2b,#000);
+font-family:Segoe UI, sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+/* star field */
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+opacity:0.7;
+animation:twinkle 2s infinite;
+}
+
+@keyframes twinkle{
+0%{opacity:0.2}
+50%{opacity:1}
+100%{opacity:0.2}
+}
+
+/* gift intro */
+
+#gift{
+font-size:90px;
+cursor:pointer;
+animation:shake 1s infinite;
+}
+
+@keyframes shake{
+0%{transform:rotate(0)}
+25%{transform:rotate(5deg)}
+50%{transform:rotate(-5deg)}
+75%{transform:rotate(5deg)}
+100%{transform:rotate(0)}
+}
+
+/* premium card */
+
+#card{
+display:none;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+border-radius:20px;
+padding:40px;
+width:85%;
+max-width:420px;
+box-shadow:0 0 30px rgba(255,0,150,0.4);
+animation:fadeUp 1.5s;
+}
+
+@keyframes fadeUp{
+0%{opacity:0; transform:translateY(30px);}
+100%{opacity:1; transform:translateY(0);}
+}
+
+h1{
+font-size:40px;
+text-shadow:0 0 20px #ff4da6;
+}
+
+#name{
+font-size:30px;
+color:#ff9ecb;
+margin-top:5px;
+}
+
+#message{
+margin-top:20px;
+font-size:18px;
+line-height:1.6;
+}
+
+/* balloons */
+
+.balloon{
+position:absolute;
+bottom:-100px;
+font-size:30px;
+animation:float 7s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+100%{transform:translateY(-120vh)}
+}
+
+/* confetti */
+
+.confetti{
+position:absolute;
+font-size:20px;
+animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+0%{transform:translateY(-40px)}
+100%{transform:translateY(100vh)}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="gift">🎁</div>
+
+<div id="card">
+
+<h1>🎉 Happy Birthday 🎉</h1>
+
+<div id="name">Anjal</div>
+
+<p id="message"></p>
+
+</div>
+
+<audio autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<script>
+
+/* stars */
+
+for(let i=0;i<150;i++){
+let s=document.createElement("div")
+s.className="star"
+s.style.left=Math.random()*100+"%"
+s.style.top=Math.random()*100+"%"
+document.body.appendChild(s)
+}
+
+/* balloons */
+
+for(let i=0;i<10;i++){
+let b=document.createElement("div")
+b.className="balloon"
+b.innerHTML="🎈"
+b.style.left=Math.random()*100+"%"
+b.style.animationDuration=(5+Math.random()*5)+"s"
+document.body.appendChild(b)
+}
+
+let gift=document.getElementById("gift")
+let card=document.getElementById("card")
+
+gift.onclick=function(){
+
+gift.style.display="none"
+card.style.display="block"
+
+confetti()
+typing()
+
+}
+
+/* confetti */
+
+function confetti(){
+
+for(let i=0;i<40;i++){
+
+let c=document.createElement("div")
+c.className="confetti"
+c.innerHTML="🎊"
+c.style.left=Math.random()*100+"%"
+document.body.appendChild(c)
+
+}
+
+}
+
+/* typing message */
+
+let text="Happy Birthday Anjal! May your day be filled with happiness, laughter and beautiful memories. Wishing you success, joy and endless smiles in your life."
+
+let i=0
+
+function typing(){
+
+if(i<text.length){
+
+document.getElementById("message").innerHTML+=text.charAt(i)
+
+i++
+
+setTimeout(typing,35)
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
